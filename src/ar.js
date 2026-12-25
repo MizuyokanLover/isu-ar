@@ -59,10 +59,12 @@ export async function startAr({ video, AR, say, deviceId }) {
   let note = '', noteUntil = 0;
   const position = new THREE.Vector3(), rotation = new THREE.Quaternion();
   let placed = false;
+  let cost = 0, nextLook = 0, looks = 0, hits = 0;
 
   const flash = (text) => { note = text; noteUntil = performance.now() + 5000; };
 
   function look(now) {
+    const begin = performance.now();
     ctx.drawImage(video, 0, 0, w, h);
     const corners = detect(ctx.getImageData(0, 0, w, h));
     if (corners) {
@@ -71,6 +73,12 @@ export async function startAr({ video, AR, say, deviceId }) {
       if (views) collect(corners);
     }
     lastCorners = corners;
+    looks++;
+    if (corners) hits++;
+    // 遅い機種でも画面が固まらないように、かかった時間と同じだけ休む
+    const spent = performance.now() - begin;
+    cost = cost ? cost * 0.9 + spent * 0.1 : spent;
+    nextLook = begin + spent * 2;
   }
 
   // 手ぶれで揺れないように、少しの動きはなめらかに、大きな動きはすぐに追いかける
@@ -111,9 +119,17 @@ export async function startAr({ video, AR, say, deviceId }) {
   const session = {
     width, height, camera, devices, deviceId: track.getSettings().deviceId, onEnd: null,
     calibrate() { views = views ? null : []; noteUntil = 0; },
+    // 先生が動作を確かめるための数字（?info を付けて開いたときだけ表示）
+    info: () => ({
+      カメラ: `${width}×${height}`,
+      認識にかかる時間: `${cost.toFixed(0)}ms`,
+      認識できた割合: looks ? `${Math.round((hits / looks) * 100)}%` : '-',
+      画角: `${fov.toFixed(1)}度${calibrated ? '（調整ずみ）' : '（未調整）'}`,
+      マーカーまで: placed ? `${Math.round(position.length() / 10)}cm` : '-',
+    }),
     update(anchor) {
       const now = performance.now();
-      if (video.readyState >= 2 && video.currentTime !== lastTime) { lastTime = video.currentTime; look(now); }
+      if (video.readyState >= 2 && video.currentTime !== lastTime && now >= nextLook) { lastTime = video.currentTime; look(now); }
       const visible = placed && now - seenAt < LOST_AFTER;
       anchor.visible = visible;
       anchor.position.copy(position);

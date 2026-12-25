@@ -208,3 +208,15 @@ $('calibrate').addEventListener('click', () => ar?.calibrate());
 show();
 layout();
 look('corner');
+
+if (new URLSearchParams(location.search).has('info')) {
+  let frames = 0;
+  const count = () => { frames++; requestAnimationFrame(count); };
+  count();
+  $('info').hidden = false;
+  setInterval(() => {
+    const items = { 画面の更新: `${frames}回/秒`, ...(ar ? ar.info() : { カメラ: '停止中' }) };
+    frames = 0;
+    $('info').textContent = Object.entries(items).map(([k, v]) => `${k}：${v}`).join('\n');
+  }, 1000);
+}

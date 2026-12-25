@@ -46,6 +46,7 @@ button:hover { background: #f0f4f2; }
 .primary { color: #fff; background: var(--accent); border-color: var(--accent); font-size: 1.02rem; font-weight: 700; min-height: 46px; }
 .primary:hover { background: #104a3c; }
 .views, .camera-tools { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; }
+.info { position: absolute; top: 72px; left: 16px; margin: 0; padding: 10px 14px; border-radius: 8px; background: rgba(20, 30, 27, .86); color: #fff; font: inherit; font-size: .85rem; }
 .message { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 8px 16px; border-radius: 8px; background: rgba(20, 30, 27, .86); color: #fff; font-size: .95rem; text-align: center; }
 @media (max-width: 760px) {
   .app { grid-template-columns: 1fr; grid-template-rows: 52dvh auto; height: auto; }
