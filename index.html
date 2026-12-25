@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このページから外部への通信を、ブラウザの機能で禁止する -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>イスを実物大で置いてみよう</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" id="stage" aria-label="イスの表示">
+    <video id="video" playsinline muted hidden></video>
+    <canvas id="view"></canvas>
+    <div class="views" id="views" role="group" aria-label="見る向き">
+      <button type="button" data-view="corner">ななめ</button>
+      <button type="button" data-view="top">上</button>
+      <button type="button" data-view="front">前</button>
+      <button type="button" data-view="side">横</button>
+    </div>
+    <p class="message" id="message" role="status" hidden></p>
+    <div class="camera-tools" id="cameraTools" hidden>
+      <button type="button" id="switchCamera" hidden>カメラを切りかえる</button>
+      <button type="button" id="calibrate">カメラの調整</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h1>イスを実物大で置いてみよう</h1>
+
+    <section>
+      <h2><label for="seatHeight">座面の高さ</label></h2>
+      <div class="value"><input type="number" id="seatHeightNumber" inputmode="numeric" aria-label="座面の高さ（mm）"><span>mm</span></div>
+      <input type="range" id="seatHeight" step="1">
+      <div class="guide">
+        <label for="body">身長</label>
+        <input type="number" id="body" min="110" max="200" inputmode="decimal" autocomplete="off"><span>cm ÷ 4</span>
+        <button type="button" id="useGuide">目安にする</button>
+      </div>
+      <p class="note" id="guideNote" role="status">身長は計算だけに使い、保存も送信もしません。</p>
+    </section>
+
+    <section>
+      <h2><label for="back">背もたれの長さ</label></h2>
+      <div class="value"><input type="number" id="backNumber" inputmode="numeric" aria-label="背もたれの長さ（mm）"><span>mm</span></div>
+      <input type="range" id="back" step="1">
+    </section>
+
+    <section>
+      <h2 id="seatLabel">座板の形</h2>
+      <div class="seats" role="radiogroup" aria-labelledby="seatLabel" id="seats"></div>
+      <p class="note" id="seatNote"></p>
+      <div class="question" id="question" hidden>
+        <p>前脚の角が、座板から少しはみ出しています。ひざや、ひざの裏に当たるかもしれません。この設計で大丈夫ですか？</p>
+        <div><button type="button" id="keep">このまま進む</button><button type="button" id="rethink">見直す</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>切り出す長さ</h2>
+      <dl class="cuts"><div><dt>前脚（2本）</dt><dd id="frontLeg"></dd></div><div><dt>後ろ脚（1本）</dt><dd id="backLeg"></dd></div></dl>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="primary" id="toggleAr">実物大で置いてみる</button>
+      <a href="marker.html" target="_blank" rel="noopener">マーカーを印刷する</a>
+    </div>
+  </aside>
+</main>
+<script src="vendor/js-aruco2/cv.js"></script>
+<script src="vendor/js-aruco2/aruco.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
