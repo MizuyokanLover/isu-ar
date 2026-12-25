@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>マーカーの印刷</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="marker.css">
+</head>
+<body>
+<header>
+  <button type="button" id="print">印刷する</button>
+  <p>A4・たて向き・<strong>倍率100%（実際のサイズ）</strong>で印刷してください。「用紙に合わせる」を選ぶと、イスの大きさが狂います。</p>
+</header>
+<svg id="sheet" viewBox="0 0 210 290" role="img" aria-label="イスを置くためのマーカーと、10cmの目盛り"></svg>
+<script src="vendor/js-aruco2/cv.js"></script>
+<script src="vendor/js-aruco2/aruco.js"></script>
+<script type="module" src="src/marker-page.js"></script>
+</body>
+</html>
